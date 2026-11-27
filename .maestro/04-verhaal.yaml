@@ -1,0 +1,47 @@
+appId: com.tyresta.omanopa
+---
+- runFlow: delen/begin.yaml
+- tapOn: "Mijn verhaal"
+- extendedWaitUntil:
+    visible: "Maak een nieuw verhaal"
+    timeout: 15000
+- takeScreenshot: v1-mijn-verhaal
+- tapOn: "Speel af: Kort.*"
+- extendedWaitUntil:
+    visible: "verhaal sluiten"
+    timeout: 60000
+- tapOn: "speel het verhaal af"
+- extendedWaitUntil:
+    visible: "pauze"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 8000
+- takeScreenshot: v2-kort-speelt
+- tapOn: "verhaal sluiten"
+- scrollUntilVisible:
+    element: "Speel af: Lang.*"
+    direction: DOWN
+    timeout: 20000
+    centerElement: true
+- tapOn: "Speel af: Lang.*"
+- extendedWaitUntil:
+    visible: "verhaal sluiten"
+    timeout: 60000
+- tapOn: "speel het verhaal af"
+- extendedWaitUntil:
+    visible: "pauze"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 8000
+- takeScreenshot: v3-lang-speelt
+- tapOn: "verhaal sluiten"
+- scrollUntilVisible:
+    element: "Maak een nieuw verhaal"
+    direction: UP
+    timeout: 20000
+- tapOn: "Maak een nieuw verhaal"
+- waitForAnimationToEnd:
+    timeout: 8000
+- takeScreenshot: v4-vragen
+- tapOn: "Sluiten"
+- assertVisible: "Je verhalen"

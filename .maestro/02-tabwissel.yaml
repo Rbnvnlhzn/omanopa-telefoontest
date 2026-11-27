@@ -1,0 +1,49 @@
+appId: com.tyresta.omanopa
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Log in of maak een account"
+    timeout: 120000
+    optional: true
+- runFlow: delen/android-wacht.yaml
+- extendedWaitUntil:
+    visible: "Bekijk een voorbeeldfamilie"
+    timeout: 90000
+- tapOn: "Bekijk een voorbeeldfamilie"
+- extendedWaitUntil:
+    visible: "Aanpassen"
+    timeout: 90000
+    optional: true
+- runFlow: delen/android-wacht.yaml
+- extendedWaitUntil:
+    visible: "verhaal sluiten"
+    timeout: 60000
+- tapOn: "verhaal sluiten"
+- runFlow: delen/android-wacht.yaml
+- extendedWaitUntil:
+    visible: "Boom"
+    timeout: 60000
+- waitForAnimationToEnd:
+    timeout: 15000
+- takeScreenshot: w0-kaart-rust
+- startRecording: tabwissel
+- tapOn: "Boom"
+- takeScreenshot: w1-boom-direct
+- tapOn: "Kaart"
+- takeScreenshot: w2-kaart-direct
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: w3-kaart-na
+- tapOn: "Boom"
+- takeScreenshot: w4-boom-direct
+- tapOn: "Kaart"
+- takeScreenshot: w5-kaart-direct
+- tapOn: "Documenten"
+- takeScreenshot: w6-documenten-direct
+- tapOn: "Kaart"
+- takeScreenshot: w7-kaart-direct
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: w8-kaart-na
+- stopRecording

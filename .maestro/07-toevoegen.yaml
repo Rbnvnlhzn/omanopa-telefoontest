@@ -1,0 +1,18 @@
+appId: com.tyresta.omanopa
+---
+- runFlow: delen/begin.yaml
+- tapOn: "Toevoegen"
+- runFlow: delen/android-wacht.yaml
+- extendedWaitUntil:
+    visible: ".*Typ hier wat je weet.*"
+    timeout: 30000
+- tapOn: ".*Typ hier wat je weet.*"
+- inputText: "Mijn overgrootvader Jan de Bruijn, geboren in 1880 in Kampen"
+- hideKeyboard
+- takeScreenshot: t1-ingetypt
+- tapOn: "Verstuur"
+- runFlow: delen/android-wacht.yaml
+- extendedWaitUntil:
+    visible: ".*Jan de Bruijn.*"
+    timeout: 30000
+- takeScreenshot: t2-voorstel

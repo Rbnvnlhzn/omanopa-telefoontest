@@ -1,0 +1,20 @@
+appId: com.tyresta.omanopa
+---
+- runFlow: delen/begin.yaml
+- tapOn: "Mijn verhaal|Verhaal"
+- runFlow: delen/android-wacht.yaml
+- extendedWaitUntil:
+    visible: "Maak .*verhaal"
+    timeout: 30000
+- takeScreenshot: d1-mijn-verhaal
+- assertNotVisible: "Delen: .*"
+- runFlow:
+    when:
+      visible: ".*Kort.*"
+    commands:
+      - tapOn: ".*Kort.*"
+      - extendedWaitUntil:
+          visible: "verhaal sluiten"
+          timeout: 60000
+      - takeScreenshot: d2-verhaal-open
+      - tapOn: "verhaal sluiten"

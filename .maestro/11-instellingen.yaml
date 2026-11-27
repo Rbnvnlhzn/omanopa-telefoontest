@@ -1,0 +1,18 @@
+appId: com.tyresta.omanopa
+---
+- runFlow: delen/begin.yaml
+- tapOn: "Jij.*"
+- runFlow: delen/android-wacht.yaml
+- extendedWaitUntil:
+    visible: ".*Hulp.*"
+    timeout: 15000
+- takeScreenshot: i1-jij
+- tapOn: ".*Hulp, Veelgestelde.*"
+- extendedWaitUntil:
+    visible: ".*Hoe stop ik met Omanopa.*"
+    timeout: 15000
+- takeScreenshot: i2-hulp
+- tapOn: ".*Hoe stop ik met Omanopa.*"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: i3-antwoord

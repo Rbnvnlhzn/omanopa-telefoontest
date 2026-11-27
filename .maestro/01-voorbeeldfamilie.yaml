@@ -1,0 +1,47 @@
+appId: com.tyresta.omanopa
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Log in of maak een account"
+    timeout: 120000
+    optional: true
+- runFlow: delen/android-wacht.yaml
+- extendedWaitUntil:
+    visible: "Bekijk een voorbeeldfamilie"
+    timeout: 90000
+- takeScreenshot: 01-inloggen
+- tapOn: "Bekijk een voorbeeldfamilie"
+- extendedWaitUntil:
+    visible: "Aanpassen"
+    timeout: 90000
+    optional: true
+- runFlow: delen/android-wacht.yaml
+- extendedWaitUntil:
+    visible: "verhaal sluiten"
+    timeout: 60000
+- takeScreenshot: 02-verhaal-van-de-voorbeeldfamilie
+- tapOn: "verhaal sluiten"
+- runFlow: delen/android-wacht.yaml
+- extendedWaitUntil:
+    visible: "Boom"
+    timeout: 60000
+- takeScreenshot: 03-kaart
+- tapOn: "Boom"
+- runFlow: delen/android-wacht.yaml
+- takeScreenshot: 04-boom
+- tapOn: "Mijn verhaal|Verhaal"
+- runFlow: delen/android-wacht.yaml
+- extendedWaitUntil:
+    visible: "Maak .*verhaal"
+    timeout: 30000
+- takeScreenshot: 05-verhaal
+- tapOn: "Documenten"
+- runFlow: delen/android-wacht.yaml
+- takeScreenshot: 06-documenten
+- tapOn: "Familieverhalen|Familie"
+- runFlow: delen/android-wacht.yaml
+- takeScreenshot: 07-familie
+- tapOn: "Kaart"
+- runFlow: delen/android-wacht.yaml
+- takeScreenshot: 08-kaart

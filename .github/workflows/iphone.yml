@@ -1,0 +1,38 @@
+name: iphone
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  iphone:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Maestro
+        run: |
+          curl -fsSL "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+      - name: bouw ophalen en in de simulator zetten
+        env:
+          IOS_BOUW: ${{ secrets.IOS_BOUW }}
+        run: |
+          curl -fsSL -o app.tar.gz "$IOS_BOUW"
+          mkdir simbouw && tar -xzf app.tar.gz -C simbouw
+          TOESTEL=$(xcrun simctl list devices available | grep -m1 -o 'iPhone 1[5-9][^(]*' | sed 's/ *$//')
+          echo "toestel: $TOESTEL"
+          xcrun simctl boot "$TOESTEL"
+          xcrun simctl bootstatus "$TOESTEL" -b
+          xcrun simctl install booted "$(find simbouw -maxdepth 2 -name '*.app' -type d | head -1)"
+      - name: de stappen
+        run: maestro test .maestro --format junit --output maestro-iphone.xml --test-output-dir uitvoer-iphone
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: telefoon-iphone
+          retention-days: 7
+          path: |
+            maestro-iphone.xml
+            uitvoer-iphone
+            ~/.maestro/tests
+            *.mp4

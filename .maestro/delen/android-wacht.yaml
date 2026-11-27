@@ -1,0 +1,7 @@
+appId: com.tyresta.omanopa
+---
+- runFlow:
+    when:
+      visible: "Wait"
+    commands:
+      - tapOn: "Wait"

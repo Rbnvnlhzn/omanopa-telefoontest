@@ -1,0 +1,28 @@
+appId: com.tyresta.omanopa
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Log in of maak een account"
+    timeout: 120000
+    optional: true
+- runFlow: android-wacht.yaml
+- extendedWaitUntil:
+    visible: "Bekijk een voorbeeldfamilie"
+    timeout: 90000
+- tapOn: "Bekijk een voorbeeldfamilie"
+- extendedWaitUntil:
+    visible: "Aanpassen"
+    timeout: 90000
+    optional: true
+- runFlow: android-wacht.yaml
+- extendedWaitUntil:
+    visible: "verhaal sluiten"
+    timeout: 60000
+- tapOn: "verhaal sluiten"
+- runFlow: android-wacht.yaml
+- extendedWaitUntil:
+    visible: "Boom"
+    timeout: 60000
+- waitForAnimationToEnd:
+    timeout: 5000

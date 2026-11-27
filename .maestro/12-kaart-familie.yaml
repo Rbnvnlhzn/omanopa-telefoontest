@@ -1,0 +1,20 @@
+appId: com.tyresta.omanopa
+---
+- runFlow: delen/begin.yaml
+- extendedWaitUntil:
+    visible: "Boom"
+    timeout: 60000
+- waitForAnimationToEnd:
+    timeout: 15000
+- takeScreenshot: k0-kaart-rust
+- startRecording: familiewissel
+- tapOn: "tak Visser"
+- takeScreenshot: k1-visser-direct
+- tapOn: "tak De Bruijn"
+- takeScreenshot: k2-debruijn-direct
+- tapOn: "alle takken"
+- takeScreenshot: k3-alle-direct
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: k4-alle-na
+- stopRecording

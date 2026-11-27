@@ -1,0 +1,22 @@
+appId: com.tyresta.omanopa
+---
+- runFlow: delen/begin.yaml
+- tapOn: "Familieverhalen|Familie"
+- runFlow: delen/android-wacht.yaml
+- scrollUntilVisible:
+    element: ".*Bekijk het als boek.*"
+    direction: DOWN
+    timeout: 30000
+- tapOn: ".*Bekijk het als boek.*"
+- runFlow: delen/android-wacht.yaml
+- extendedWaitUntil:
+    visible: "Blader door het boek|Bekijk je boek"
+    timeout: 30000
+- takeScreenshot: b1-boek
+- tapOn: "Blader door het boek|Bekijk je boek"
+- extendedWaitUntil:
+    visible: "Zo ziet je boek eruit.*"
+    timeout: 60000
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: b2-voorvertoning

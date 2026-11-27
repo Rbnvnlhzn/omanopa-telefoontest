@@ -1,0 +1,26 @@
+appId: com.tyresta.omanopa
+---
+- runFlow: delen/begin.yaml
+- tapOn: "Documenten"
+- extendedWaitUntil:
+    visible: ".*Familieberichten uit Zwolle, 1851.*"
+    timeout: 15000
+- assertNotVisible: "Advertenties"
+- takeScreenshot: d1-documenten
+- tapOn: "Filters"
+- assertVisible: "Advertenties"
+- tapOn: "Akten"
+- assertVisible: ".*Geboorteakte, Terschelling 1851.*"
+- assertNotVisible: ".*Familieberichten uit Zwolle, 1851.*"
+- takeScreenshot: d2-alleen-akten
+- tapOn: "Alle soorten"
+- tapOn: "Filters sluiten"
+- tapOn: "Zoek op titel, bron of naam"
+- inputText: "stoomboot"
+- assertVisible: ".*De stoomboot langs Kampen.*"
+- assertNotVisible: ".*Geboorteakte, Terschelling 1851.*"
+- takeScreenshot: d3-zoeken
+- tapOn: ".*De stoomboot langs Kampen.*"
+- waitForAnimationToEnd:
+    timeout: 8000
+- takeScreenshot: d4-stuk-open
