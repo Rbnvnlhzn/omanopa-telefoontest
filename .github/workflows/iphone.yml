@@ -25,6 +25,8 @@ jobs:
           xcrun simctl bootstatus "$TOESTEL" -b
           xcrun simctl install booted "$(find simbouw -maxdepth 2 -name '*.app' -type d | head -1)"
       - name: de stappen
+        env:
+          MAESTRO_DRIVER_STARTUP_TIMEOUT: 300000
         run: maestro test .maestro --format junit --output maestro-iphone.xml --test-output-dir uitvoer-iphone
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
