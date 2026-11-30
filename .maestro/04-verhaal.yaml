@@ -10,6 +10,16 @@ appId: com.tyresta.omanopa
 - extendedWaitUntil:
     visible: "verhaal sluiten"
     timeout: 60000
+- swipe:
+    direction: UP
+- waitForAnimationToEnd:
+    timeout: 8000
+- takeScreenshot: v2a-bolscene
+- swipe:
+    direction: UP
+- waitForAnimationToEnd:
+    timeout: 8000
+- takeScreenshot: v2b-bolscene
 - tapOn: "speel het verhaal af"
 - extendedWaitUntil:
     visible: "pauze"
