@@ -1,0 +1,13 @@
+appId: com.tyresta.omanopa
+---
+- runFlow: delen/begin.yaml
+- tapOn: "Jij.*"
+- runFlow: delen/android-wacht.yaml
+- extendedWaitUntil:
+    visible: ".*Hulp.*"
+    timeout: 15000
+- tapOn: ".*Meldingen, Meldingen op dit toestel.*"
+- extendedWaitUntil:
+    visible: ".*Staat uit.*"
+    timeout: 15000
+- takeScreenshot: m1-meldingen
