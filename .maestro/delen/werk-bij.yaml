@@ -1,0 +1,34 @@
+appId: com.tyresta.omanopa
+---
+- extendedWaitUntil:
+    visible: "Werk bij"
+    timeout: 90000
+    optional: true
+- runFlow:
+    when:
+      visible: "Werk bij"
+    commands:
+      - tapOn: "Werk bij"
+      - extendedWaitUntil:
+          visible: "Bekijk een voorbeeldfamilie"
+          timeout: 60000
+          optional: true
+      - runFlow:
+          when:
+            visible: "Bekijk een voorbeeldfamilie"
+          commands:
+            - tapOn: "Bekijk een voorbeeldfamilie"
+      - extendedWaitUntil:
+          visible: "verhaal sluiten"
+          timeout: 60000
+          optional: true
+      - runFlow:
+          when:
+            visible: "verhaal sluiten"
+          commands:
+            - tapOn: "verhaal sluiten"
+      - extendedWaitUntil:
+          visible: "Boom"
+          timeout: 60000
+      - waitForAnimationToEnd:
+          timeout: 5000
