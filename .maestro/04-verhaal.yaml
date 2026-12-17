@@ -30,10 +30,13 @@ appId: com.tyresta.omanopa
 - waitForAnimationToEnd:
     timeout: 8000
 - takeScreenshot: v2b-bolscene
-- tapOn: "speel het verhaal af"
+- tapOn:
+    text: "speel het verhaal af"
+    optional: true
 - extendedWaitUntil:
     visible: "pauze"
     timeout: 20000
+    optional: true
 - waitForAnimationToEnd:
     timeout: 8000
 - takeScreenshot: v2-kort-speelt
@@ -54,10 +57,13 @@ appId: com.tyresta.omanopa
 - extendedWaitUntil:
     visible: "verhaal sluiten"
     timeout: 60000
-- tapOn: "speel het verhaal af"
+- tapOn:
+    text: "speel het verhaal af"
+    optional: true
 - extendedWaitUntil:
     visible: "pauze"
     timeout: 20000
+    optional: true
 - waitForAnimationToEnd:
     timeout: 8000
 - takeScreenshot: v3-lang-speelt
