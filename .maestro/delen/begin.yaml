@@ -20,6 +20,15 @@ appId: com.tyresta.omanopa
     visible: "verhaal sluiten"
     timeout: 60000
 - tapOn: "verhaal sluiten"
+- waitForAnimationToEnd:
+    timeout: 5000
+- runFlow:
+    when:
+      visible: "verhaal sluiten"
+    commands:
+      - tapOn:
+          text: "verhaal sluiten"
+          optional: true
 - runFlow: android-wacht.yaml
 - extendedWaitUntil:
     visible: "Boom"
