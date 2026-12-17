@@ -4,9 +4,14 @@ appId: com.tyresta.omanopa
 - runFlow: delen/werk-bij.yaml
 - tapOn: "Mijn verhaal"
 - extendedWaitUntil:
-    visible: "Maak een nieuw verhaal"
+    visible: "Maak er een documentaire van"
     timeout: 15000
 - takeScreenshot: v1-mijn-verhaal
+- scrollUntilVisible:
+    element: "Speel af: Kort.*"
+    direction: DOWN
+    timeout: 20000
+    centerElement: true
 - tapOn: "Speel af: Kort.*"
 - extendedWaitUntil:
     visible: "verhaal sluiten"
@@ -58,12 +63,12 @@ appId: com.tyresta.omanopa
 - takeScreenshot: v3-lang-speelt
 - tapOn: "verhaal sluiten"
 - scrollUntilVisible:
-    element: "Maak een nieuw verhaal"
+    element: "Maak er een documentaire van"
     direction: UP
     timeout: 20000
-- tapOn: "Maak een nieuw verhaal"
+- tapOn: "Begin: maak er .*documentaire van"
 - waitForAnimationToEnd:
     timeout: 8000
 - takeScreenshot: v4-vragen
 - tapOn: "Sluiten"
-- assertVisible: "Je verhalen"
+- assertVisible: "Je aankopen"

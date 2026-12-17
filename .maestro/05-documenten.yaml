@@ -7,15 +7,15 @@ appId: com.tyresta.omanopa
     timeout: 15000
 - assertNotVisible: "Advertenties"
 - takeScreenshot: d1-documenten
-- tapOn: "Filters"
+- tapOn: "Filter"
 - assertVisible: "Advertenties"
 - tapOn: "Akten"
 - assertVisible: ".*Geboorteakte, Terschelling 1851.*"
 - assertNotVisible: ".*Familieberichten uit Zwolle, 1851.*"
 - takeScreenshot: d2-alleen-akten
-- tapOn: "Alle soorten"
-- tapOn: "Filters sluiten"
-- tapOn: "Zoek op titel, bron of naam"
+- tapOn: "Wis alles"
+- tapOn: "Filter sluiten"
+- tapOn: "Zoek in de documenten"
 - inputText: "stoomboot"
 - assertVisible: ".*De stoomboot langs Kampen.*"
 - assertNotVisible: ".*Geboorteakte, Terschelling 1851.*"

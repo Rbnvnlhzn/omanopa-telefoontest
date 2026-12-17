@@ -1,13 +1,18 @@
 appId: com.tyresta.omanopa
 ---
 - runFlow: delen/begin.yaml
-- tapOn: "Familieverhalen|Familie"
+- tapOn: "Mijn verhaal|Verhaal"
 - runFlow: delen/android-wacht.yaml
 - scrollUntilVisible:
-    element: ".*Bekijk het als boek.*"
+    element: "Begin: maak er een boek van"
     direction: DOWN
     timeout: 30000
-- tapOn: ".*Bekijk het als boek.*"
+    centerElement: true
+- tapOn: "Begin: maak er een boek van"
+- extendedWaitUntil:
+    visible: "Kies de vorm van je boek"
+    timeout: 30000
+- tapOn: "Sluiten"
 - runFlow: delen/android-wacht.yaml
 - extendedWaitUntil:
     visible: "Blader door het boek|Bekijk je boek"

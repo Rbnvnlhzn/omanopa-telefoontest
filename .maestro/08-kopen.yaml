@@ -4,9 +4,9 @@ appId: com.tyresta.omanopa
 - tapOn: "Mijn verhaal|Verhaal"
 - runFlow: delen/android-wacht.yaml
 - extendedWaitUntil:
-    visible: "Maak .*verhaal"
+    visible: "Maak er een documentaire van"
     timeout: 30000
-- tapOn: "Maak .*verhaal"
+- tapOn: "Begin: maak er .*documentaire van"
 - repeat:
     times: 12
     while:

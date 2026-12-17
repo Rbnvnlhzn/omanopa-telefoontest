@@ -2,7 +2,7 @@ appId: com.tyresta.omanopa
 ---
 - runFlow: delen/begin.yaml
 - tapOn: "Boom"
-- tapOn: "Zoeken in de boom"
+- tapOn: "Zoek in de boom"
 - inputText: "Gerrit"
 - extendedWaitUntil:
     visible: ".*1839 tot 1907.*"
@@ -17,9 +17,9 @@ appId: com.tyresta.omanopa
 - tapOn:
     text: "Terug naar het begin van de boom"
     optional: true
-- tapOn: "Filters"
+- tapOn: "Filter"
 - assertVisible: "5 generaties"
 - tapOn: "5 generaties"
 - takeScreenshot: b4-vijf-generaties
-- tapOn: "Filters sluiten"
+- tapOn: "Filter sluiten"
 - assertVisible: ".*Sanne de Bruijn.*"

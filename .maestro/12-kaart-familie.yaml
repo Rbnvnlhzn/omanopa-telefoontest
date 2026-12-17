@@ -8,12 +8,14 @@ appId: com.tyresta.omanopa
     timeout: 15000
 - takeScreenshot: k0-kaart-rust
 - startRecording: familiewissel
+- tapOn: "Filter"
 - tapOn: "tak Visser"
 - takeScreenshot: k1-visser-direct
 - tapOn: "tak De Bruijn"
 - takeScreenshot: k2-debruijn-direct
-- tapOn: "alle takken"
+- tapOn: "Wis alles"
 - takeScreenshot: k3-alle-direct
+- tapOn: "Filter sluiten"
 - waitForAnimationToEnd:
     timeout: 5000
 - takeScreenshot: k4-alle-na
