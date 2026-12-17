@@ -1,0 +1,18 @@
+appId: com.tyresta.omanopa
+---
+- repeat:
+    times: 6
+    commands:
+      - launchApp:
+          clearState: true
+      - extendedWaitUntil:
+          visible: "Bekijk een voorbeeldfamilie"
+          timeout: 120000
+      - tapOn: "Bekijk een voorbeeldfamilie"
+      - extendedWaitUntil:
+          visible: "verhaal sluiten"
+          timeout: 90000
+      - tapOn: "verhaal sluiten"
+      - extendedWaitUntil:
+          visible: "Boom"
+          timeout: 20000
